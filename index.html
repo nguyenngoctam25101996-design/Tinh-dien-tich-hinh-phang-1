@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Học liệu tương tác - Ứng dụng tích phân</title>
+
+<!-- MathJax -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#eef4ff,#f8fbff);
+    color:#222;
+}
+
+header{
+    background:#1e40af;
+    color:white;
+    text-align:center;
+    padding:35px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1{
+    margin:0;
+    font-size:38px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.score-box{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#1e40af;
+    margin-bottom:30px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.question{
+    font-size:22px;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#dbeafe;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#bfdbfe;
+}
+
+.correct{
+    background:#22c55e !important;
+    color:white;
+}
+
+.wrong{
+    background:#ef4444 !important;
+    color:white;
+}
+
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.reset-box{
+    text-align:center;
+    margin-top:40px;
+}
+
+.reset-btn{
+    background:#f59e0b;
+    color:white;
+    border:none;
+    padding:16px 32px;
+    border-radius:12px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.reset-btn:hover{
+    background:#d97706;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HỌC LIỆU TƯƠNG TÁC TOÁN 12</h1>
+    <p>Ứng dụng tích phân tính diện tích và thể tích</p>
+</header>
+
+<div class="container">
+
+<div class="score-box">
+Điểm của bạn: <span id="score">0</span>/10
+</div>
+
+<!-- Câu 1 -->
+<div class="card">
+<div class="question">
+Câu 1. Diện tích hình phẳng giới hạn bởi đồ thị
+\[
+y=x,\quad y=0,\quad x=0,\quad x=2
+\]
+là:
+</div>
+
+<button class="option" onclick="check(this,false,1)">A. \(1\)</button>
+<button class="option" onclick="check(this,true,1)">B. \(2\)</button>
+<button class="option" onclick="check(this,false,1)">C. \(4\)</button>
+<button class="option" onclick="check(this,false,1)">D. \(8\)</button>
+
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Câu 2 -->
+<div class="card">
+<div class="question">
+Câu 2. Tính diện tích hình phẳng giới hạn bởi:
+\[
+y=x^2,\quad x=0,\quad x=1,\quad y=0
+\]
+</div>
+
+<button class="option" onclick="check(this,false,2)">A. \(1\)</button>
+<button class="option" onclick="check(this,true,2)">B. \(\dfrac13\)</button>
+<button class="option" onclick="check(this,false,2)">C. \(\dfrac12\)</button>
+<button class="option" onclick="check(this,false,2)">D. \(2\)</button>
+
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Câu 3 -->
+<div class="card">
+<div class="question">
+Câu 3. Thể tích khối tròn xoay tạo bởi khi quay hình phẳng giới hạn bởi:
+\[
+y=x,\quad x=0,\quad x=1,\quad y=0
+\]
+quanh trục \(Ox\) là:
+</div>
+
+<button class="option" onclick="check(this,false,3)">A. \(\pi\)</button>
+<button class="option" onclick="check(this,true,3)">B. \(\dfrac{\pi}{3}\)</button>
+<button class="option" onclick="check(this,false,3)">C. \(\dfrac{\pi}{2}\)</button>
+<button class="option" onclick="check(this,false,3)">D. \(2\pi\)</button>
+
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Câu 4 -->
+<div class="card">
+<div class="question">
+Câu 4. Diện tích hình phẳng giới hạn bởi:
+\[
+y=2x,\quad x=0,\quad x=2,\quad y=0
+\]
+là:
+</div>
+
+<button class="option" onclick="check(this,false,4)">A. \(2\)</button>
+<button class="option" onclick="check(this,true,4)">B. \(4\)</button>
+<button class="option" onclick="check(this,false,4)">C. \(6\)</button>
+<button class="option" onclick="check(this,false,4)">D. \(8\)</button>
+
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Câu 5 -->
+<div class="card">
+<div class="question">
+Câu 5. Tính
+\[
+\int_0^2 (2x+1)\,dx
+\]
+để suy ra diện tích hình phẳng bằng:
+</div>
+
+<button class="option" onclick="check(this,false,5)">A. \(4\)</button>
+<button class="option" onclick="check(this,true,5)">B. \(6\)</button>
+<button class="option" onclick="check(this,false,5)">C. \(8\)</button>
+<button class="option" onclick="check(this,false,5)">D. \(10\)</button>
+
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Câu 6 -->
+<div class="card">
+<div class="question">
+Câu 6. Thể tích khối tròn xoay khi quay đồ thị
+\[
+y=x^2,\quad x\in[0;1]
+\]
+quanh trục \(Ox\):
+</div>
+
+<button class="option" onclick="check(this,false,6)">A. \(\dfrac{\pi}{3}\)</button>
+<button class="option" onclick="check(this,true,6)">B. \(\dfrac{\pi}{5}\)</button>
+<button class="option" onclick="check(this,false,6)">C. \(\pi\)</button>
+<button class="option" onclick="check(this,false,6)">D. \(\dfrac{\pi}{2}\)</button>
+
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Câu 7 -->
+<div class="card">
+<div class="question">
+Câu 7. Diện tích hình phẳng giới hạn bởi:
+\[
+y=1,\quad x=0,\quad x=3,\quad y=0
+\]
+là:
+</div>
+
+<button class="option" onclick="check(this,true,7)">A. \(3\)</button>
+<button class="option" onclick="check(this,false,7)">B. \(1\)</button>
+<button class="option" onclick="check(this,false,7)">C. \(6\)</button>
+<button class="option" onclick="check(this,false,7)">D. \(9\)</button>
+
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Câu 8 -->
+<div class="card">
+<div class="question">
+Câu 8. Tính diện tích:
+\[
+S=\int_0^1 (1-x)\,dx
+\]
+</div>
+
+<button class="option" onclick="check(this,false,8)">A. \(1\)</button>
+<button class="option" onclick="check(this,true,8)">B. \(\dfrac12\)</button>
+<button class="option" onclick="check(this,false,8)">C. \(2\)</button>
+<button class="option" onclick="check(this,false,8)">D. \(\dfrac13\)</button>
+
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Câu 9 -->
+<div class="card">
+<div class="question">
+Câu 9. Khi quay hình phẳng giới hạn bởi:
+\[
+y=1,\quad x=0,\quad x=2
+\]
+quanh trục \(Ox\), thể tích nhận được là:
+</div>
+
+<button class="option" onclick="check(this,false,9)">A. \(2\pi\)</button>
+<button class="option" onclick="check(this,true,9)">B. \(2\pi\)</button>
+<button class="option" onclick="check(this,false,9)">C. \(\pi\)</button>
+<button class="option" onclick="check(this,false,9)">D. \(4\pi\)</button>
+
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Câu 10 -->
+<div class="card">
+<div class="question">
+Câu 10. Diện tích hình phẳng giới hạn bởi:
+\[
+y=3x,\quad x=0,\quad x=1,\quad y=0
+\]
+là:
+</div>
+
+<button class="option" onclick="check(this,false,10)">A. \(1\)</button>
+<button class="option" onclick="check(this,false,10)">B. \(\dfrac32\)</button>
+<button class="option" onclick="check(this,true,10)">C. \(\dfrac32\)</button>
+<button class="option" onclick="check(this,false,10)">D. \(3\)</button>
+
+<div id="r10" class="result"></div>
+</div>
+
+<div class="reset-box">
+<button class="reset-btn" onclick="resetQuiz()">
+🔄 Làm lại bài
+</button>
+</div>
+
+</div>
+
+<div class="footer">
+Học liệu tương tác Toán 12 • Ứng dụng tích phân
+</div>
+
+<script>
+
+let score = 0;
+let answered = {};
+
+function check(button,correct,question){
+
+    if(answered[question]) return;
+
+    answered[question] = true;
+
+    let result = document.getElementById("r"+question);
+
+    if(correct){
+
+        button.classList.add("correct");
+
+        score += 1;
+
+        result.innerHTML = "✅ Chính xác!";
+
+    }else{
+
+        button.classList.add("wrong");
+
+        result.innerHTML = "❌ Chưa đúng!";
+    }
+
+    document.getElementById("score").innerText = score;
+}
+
+function resetQuiz(){
+
+    score = 0;
+    answered = {};
+
+    document.getElementById("score").innerText = 0;
+
+    let buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(btn=>{
+
+        btn.classList.remove("correct");
+        btn.classList.remove("wrong");
+
+    });
+
+    let results = document.querySelectorAll(".result");
+
+    results.forEach(r=>{
+
+        r.innerHTML = "";
+
+    });
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
